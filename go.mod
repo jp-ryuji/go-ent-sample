@@ -2,7 +2,11 @@ module entdemo
 
 go 1.22.0
 
-require entgo.io/ent v0.13.1
+require (
+	entgo.io/ent v0.13.1
+	github.com/joho/godotenv v1.5.1
+	github.com/lib/pq v1.10.9
+)
 
 require (
 	ariga.io/atlas v0.19.1-0.20240203083654-5948b60a8e43 // indirect
