@@ -4,6 +4,7 @@ go 1.22.0
 
 require (
 	entgo.io/ent v0.13.1
+	github.com/caarlos0/env v3.5.0+incompatible
 	github.com/joho/godotenv v1.5.1
 	github.com/lib/pq v1.10.9
 )

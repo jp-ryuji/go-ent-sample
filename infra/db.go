@@ -4,10 +4,19 @@ import (
 	"entdemo/ent"
 	"fmt"
 	"log"
-	"os"
+	"strconv"
 
+	"github.com/caarlos0/env"
 	"github.com/joho/godotenv"
 )
+
+type Config struct {
+	Host     string `env:"DB_HOST" envDefault:"localhost"`
+	Port     int    `env:"DB_PORT" envDefault:"5433"`
+	User     string `env:"DB_USER,required"`
+	Name     string `env:"DB_NAME,required"`
+	Password string `env:"DB_PASSWORD,required"`
+}
 
 func Initialize() {
 	err := godotenv.Load()
@@ -17,12 +26,16 @@ func Initialize() {
 }
 
 func SetupDB() *ent.Client {
+	cfg := Config{}
+	if err := env.Parse(&cfg); err != nil {
+		log.Fatal(err)
+	}
 	dsn := fmt.Sprintf("host=%s port=%s user=%s dbname=%s password=%s sslmode=disable",
-		os.Getenv("DB_HOST"),
-		os.Getenv("DB_PORT"),
-		os.Getenv("DB_USER"),
-		os.Getenv("DB_NAME"),
-		os.Getenv("DB_PASSWORD"),
+		cfg.Host,
+		strconv.Itoa(cfg.Port),
+		cfg.User,
+		cfg.Name,
+		cfg.Password,
 	)
 
 	client, err := ent.Open("postgres", dsn)
